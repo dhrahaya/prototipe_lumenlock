@@ -93,8 +93,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
             <div class="flex items-center gap-3">
                 <button id="mobile-menu-btn" type="button" class="lg:hidden p-2 rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-100" aria-label="Menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
+                    <i data-lucide="menu" class="w-5 h-5"></i>
+                </button>
                 <div class="logo-mark w-10 h-10" role="img" aria-label="Logo LumenLock"></div>
                 <div>
                     <h1 class="text-base font-extrabold text-slate-900 leading-tight tracking-tight">LumenLock</h1>
@@ -112,9 +112,9 @@
                     <i data-lucide="log-out" class="w-3.5 h-3.5"></i><span class="hidden sm:inline">Keluar</span>
                 </button>
                 <button id="btn-goto-cart" data-roles="buyer" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 border border-amber-200 text-xs font-semibold text-amber-800 hover:bg-amber-100">
-          <i data-lucide="download" class="w-3.5 h-3.5"></i>
-          <span>Foto Saya (<span id="purchased-count">0</span>)</span>
-        </button>
+                    <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                    <span>Foto Saya (<span id="purchased-count">0</span>)</span>
+                </button>
             </div>
         </div>
     </header>
@@ -139,14 +139,15 @@
         <!-- Mobile Drawer -->
         <div id="mobile-drawer" class="fixed inset-0 z-40 hidden lg:hidden">
             <div id="mobile-backdrop" class="absolute inset-0 bg-slate-900/40"></div>
-            <div class="relative w-64 max-w-[80vw] h-full bg-white p-4 flex flex-col gap-1 shadow-xl">
-                <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-200">
-                    <span class="font-bold text-sm text-slate-900">Menu LumenLock</span>
-                    <button id="close-mobile" type="button" class="p-1 rounded text-slate-500 hover:bg-slate-100">
-            <i data-lucide="x" class="w-4 h-4"></i>
-          </button>
+                <div class="relative w-64 max-w-[80vw] h-full bg-white p-4 flex flex-col gap-1 shadow-xl">
+                    <div class="flex items-center justify-between pb-3 mb-2 border-b border-slate-200">
+                        <span class="font-bold text-sm text-slate-900">Menu LumenLock</span>
+                        <button id="close-mobile" type="button" class="p-1 rounded text-slate-500 hover:bg-slate-100">
+                            <i data-lucide="x" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <div id="drawer-nav" class="flex flex-col gap-1"></div>
                 </div>
-                <div id="drawer-nav" class="flex flex-col gap-1"></div>
             </div>
         </div>
 
@@ -158,18 +159,18 @@
                 <div class="bg-slate-900 text-white rounded-2xl p-6 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div class="space-y-1.5">
                         <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-amber-500/20 text-amber-300">
-              <i data-lucide="lock" class="w-3 h-3"></i> Berkas Asli Terenkripsi AES-256-GCM
-            </span>
+                            <i data-lucide="lock" class="w-3 h-3"></i> Berkas Asli Terenkripsi AES-256-GCM
+                        </span>
                         <h2 class="text-xl sm:text-2xl font-bold">Katalog Foto</h2>
                         <p class="text-sm text-slate-300">Pratinjau beresolusi rendah dengan watermark kasat mata. Berkas asli hanya didekripsi setelah transaksi sah. Foto yang sudah terjual menjadi hak milik pembeli dan otomatis hilang dari katalog.</p>
                     </div>
                     <div class="flex gap-2 shrink-0">
                         <button type="button" data-goto="upload" data-roles="seller" class="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-slate-950 font-semibold text-sm transition">
-              Unggah Foto
-            </button>
+                            Unggah Foto
+                        </button>
                         <button type="button" data-goto="leak" data-roles="seller" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-white font-semibold text-sm border border-slate-700 transition">
-              Uji Lacak Bocor
-            </button>
+                            Uji Lacak Bocor
+                        </button>
                     </div>
                 </div>
 
@@ -205,8 +206,8 @@
                         <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
                             <span id="detail-res">Resolusi Asli: 6000 &times; 4000 px (Terenkripsi)</span>
                             <span class="inline-flex items-center gap-1 text-emerald-700 font-semibold">
-                <i data-lucide="badge-check" class="w-4 h-4"></i> Ed25519 Verified
-              </span>
+                                <i data-lucide="badge-check" class="w-4 h-4"></i> Ed25519 Verified
+                            </span>
                         </div>
                     </div>
 
@@ -230,8 +231,8 @@
                                 <span id="detail-price" class="text-2xl font-extrabold text-slate-900">Rp 45.000</span>
                             </div>
                             <button id="btn-buy-photo" type="button" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-sm transition">
-                Beli dengan QRIS
-              </button>
+                                Beli dengan QRIS
+                            </button>
                         </div>
                     </div>
                 </div>
@@ -253,11 +254,11 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Kategori</label>
                             <select id="up-cat" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm bg-white">
-                <option value="Lari">Foto Lari</option>
-                <option value="Lari">Foto Model</option>
-                <option value="Jalanan">Jalanan (Street)</option>
-                <option value="Alam">Alam (Flora)</option>
-              </select>
+                                <option value="Lari">Foto Lari</option>
+                                <option value="Lari">Foto Model</option>
+                                <option value="Jalanan">Jalanan (Street)</option>
+                                <option value="Alam">Alam (Flora)</option>
+                            </select>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-700 mb-1">Nama Fotografer</label>
@@ -278,9 +279,9 @@
                     </div>
 
                     <button type="submit" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
-            <i data-lucide="lock" class="w-4 h-4"></i>
-            <span>Enkripsi &amp; Terbitkan ke Galeri</span>
-          </button>
+                        <i data-lucide="lock" class="w-4 h-4"></i>
+                        <span>Enkripsi &amp; Terbitkan ke Galeri</span>
+                    </button>
                 </form>
             </section>
 
@@ -305,12 +306,12 @@
                     <div class="bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-4">
                         <h3 class="text-sm font-bold text-slate-900">Pilih Sampel Foto Bocor (Simulasi Demo)</h3>
                         <select id="leak-sample" class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white">
-              <option value="TX-2026-0891">Sampel A: Foto Bocor (Sudah Kompresi JPEG 70% + Resize)</option>
-              <option value="TX-2026-0892">Sampel B: Foto Bocor (Sudah di-Crop 15% di Media Sosial)</option>
-              <option value="INVALID">Sampel C: Foto Palsu / Watermark Dimanipulasi</option>
+                <option value="TX-2026-0891">Sampel A: Foto Bocor (Sudah Kompresi JPEG 70% + Resize)</option>
+                <option value="TX-2026-0892">Sampel B: Foto Bocor (Sudah di-Crop 15% di Media Sosial)</option>
+                <option value="INVALID">Sampel C: Foto Palsu / Watermark Dimanipulasi</option>
             </select>
                         <button id="btn-run-extract" type="button" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition">
-              Ekstrak Watermark &amp; Verifikasi Tanda Tangan
+                Ekstrak Watermark &amp; Verifikasi Tanda Tangan
             </button>
                     </div>
 
@@ -662,21 +663,22 @@
             const label = role() === 'buyer' ? 'Lihat &amp; Beli' : 'Lihat Detail';
             grid.innerHTML = filtered.map(p => `
         <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
-          <div class="relative h-44 ${p.img ? '' : 'bg-gradient-to-br ' + p.grad} flex items-center justify-center p-4" ${imgStyle(p)}>
-            <div class="watermark-overlay absolute inset-0"></div>
-            <span class="relative z-10 bg-slate-900/55 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">LumenLock Preview</span>
-          </div>
-          <div class="p-4 flex-1 flex flex-col justify-between gap-3">
-            <div>
-              <span class="text-[11px] font-semibold text-amber-600 uppercase">${esc(p.cat)}</span>
-              <h3 class="font-bold text-slate-900 text-sm mt-0.5">${esc(p.title)}</h3>
-              <p class="text-xs text-slate-500">Oleh ${esc(p.author)}</p>
+            <div class="relative h-44 ${p.img ? '' : 'bg-gradient-to-br ' + p.grad} flex items-center justify-center p-4" ${imgStyle(p)}>
+                <div class="watermark-overlay absolute inset-0"></div>
+                    <span class="relative z-10 bg-slate-900/55 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">LumenLock Preview</span>
+                </div>
+                <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+                    <div>
+                        <span class="text-[11px] font-semibold text-amber-600 uppercase">${esc(p.cat)}</span>
+                        <h3 class="font-bold text-slate-900 text-sm mt-0.5">${esc(p.title)}</h3>
+                        <p class="text-xs text-slate-500">Oleh ${esc(p.author)}</p>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                        <span class="font-bold text-slate-900 text-sm">${formatRp(p.price)}</span>
+                        <button type="button" data-view-id="${p.id}" class="view-detail-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">${label}</button>
+                    </div>
+                </div>
             </div>
-            <div class="flex items-center justify-between pt-2 border-t border-slate-100">
-              <span class="font-bold text-slate-900 text-sm">${formatRp(p.price)}</span>
-              <button type="button" data-view-id="${p.id}" class="view-detail-btn px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">${label}</button>
-            </div>
-          </div>
         </div>`).join('');
         }
 
@@ -732,24 +734,24 @@
             sess.sig = fakeHmac(sess.ref + '|' + photo.price);
             showModal(`
         <div class="space-y-4">
-          <div class="flex items-start justify-between gap-3">
-            <div>
-              <h3 class="text-base font-bold text-slate-900">Bayar dengan QRIS</h3>
-              <p class="text-xs text-slate-500">${esc(photo.title)}</p>
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Bayar dengan QRIS</h3>
+                    <p class="text-xs text-slate-500">${esc(photo.title)}</p>
+                </div>
+                <span id="qris-status" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Menunggu pembayaran</span>
             </div>
-            <span id="qris-status" class="px-2 py-0.5 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Menunggu pembayaran</span>
-          </div>
-          <div id="qris-box" class="mx-auto w-48 h-48 p-2 border border-slate-200 rounded-xl bg-white">${qrSvg(sess.ref)}</div>
-          <div class="text-center space-y-0.5">
-            <p class="text-2xl font-extrabold text-slate-900">${formatRp(photo.price)}</p>
-            <p class="text-xs text-slate-500">qris_ref: <span class="font-mono">${sess.ref}</span> &bull; Berlaku <span id="qris-timer" class="font-semibold text-amber-700">05:00</span></p>
-          </div>
-          <div id="qris-log" class="hidden text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1"></div>
-          <div id="qris-actions" class="space-y-2">
-            <button id="qris-pay" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Simulasikan pembayaran berhasil</button>
-            <button id="qris-forge" type="button" class="w-full py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold">Simulasikan callback palsu (HMAC salah)</button>
-            <button id="qris-cancel" type="button" class="w-full py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-sm font-medium">Batalkan</button>
-          </div>
+            <div id="qris-box" class="mx-auto w-48 h-48 p-2 border border-slate-200 rounded-xl bg-white">${qrSvg(sess.ref)}</div>
+            <div class="text-center space-y-0.5">
+                <p class="text-2xl font-extrabold text-slate-900">${formatRp(photo.price)}</p>
+                <p class="text-xs text-slate-500">qris_ref: <span class="font-mono">${sess.ref}</span> &bull; Berlaku <span id="qris-timer" class="font-semibold text-amber-700">05:00</span></p>
+        </div>
+        <div id="qris-log" class="hidden text-xs font-mono bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1"></div>
+            <div id="qris-actions" class="space-y-2">
+                <button id="qris-pay" type="button" class="w-full py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold">Simulasikan pembayaran berhasil</button>
+                <button id="qris-forge" type="button" class="w-full py-2 rounded-xl border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold">Simulasikan callback palsu (HMAC salah)</button>
+                <button id="qris-cancel" type="button" class="w-full py-2 rounded-xl text-slate-600 hover:bg-slate-100 text-sm font-medium">Batalkan</button>
+            </div>
         </div>`);
 
         const log = (txt, ok) => {
@@ -830,16 +832,16 @@
                 const p = photos.find(x => x.id === item.photoId);
                 return `
         <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2 py-0.5 rounded bg-slate-900 text-white text-xs font-mono font-bold">${item.txId}</span>
-              <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
-              <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Hak milik Anda</span>
+            <div class="space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="px-2 py-0.5 rounded bg-slate-900 text-white text-xs font-mono font-bold">${item.txId}</span>
+                    <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Hak milik Anda</span>
+                </div>
+                    <p class="text-xs text-slate-500">Watermark DWT/DCT disisipkan &bull; Token HMAC: <code class="bg-slate-100 px-1 rounded">${item.hmacToken}</code></p>
+                    <p class="text-xs text-amber-700 font-medium">Masa berlaku tautan: ${item.expiresIn} detik tersisa</p>
             </div>
-            <p class="text-xs text-slate-500">Watermark DWT/DCT disisipkan &bull; Token HMAC: <code class="bg-slate-100 px-1 rounded">${item.hmacToken}</code></p>
-            <p class="text-xs text-amber-700 font-medium">Masa berlaku tautan: ${item.expiresIn} detik tersisa</p>
-          </div>
-          <button type="button" data-dl-tx="${item.txId}" class="dl-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">Unduh Foto Asli (Dekripsi)</button>
+                <button type="button" data-dl-tx="${item.txId}" class="dl-btn px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold shrink-0">Unduh Foto Asli (Dekripsi)</button>
         </div>`;
             }).join('');
         }
@@ -853,19 +855,19 @@
                 const owner = sold ? users.find(u => u.id === p.ownerId) : null;
                 return `
         <div class="bg-white border border-slate-200 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <div class="flex items-center gap-3">
-            <div class="w-14 h-14 rounded-lg ${p.img ? '' : 'bg-gradient-to-br ' + p.grad} shrink-0" ${imgStyle(p)}></div>
-            <div>
-              <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
-              <p class="text-xs text-slate-500">${formatRp(p.price)} &bull; ${esc(p.cat)}</p>
-              ${sold ? `<span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-semibold"><i data-lucide="lock" class="w-3 h-3"></i> Terjual, milik ${esc(owner ? owner.name : '-')} (tidak dapat diubah)</span>`
-                      : '<span class="inline-flex mt-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Tersedia di katalog</span>'}
+            <div class="flex items-center gap-3">
+                <div class="w-14 h-14 rounded-lg ${p.img ? '' : 'bg-gradient-to-br ' + p.grad} shrink-0" ${imgStyle(p)}></div>
+                <div>
+                    <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
+                    <p class="text-xs text-slate-500">${formatRp(p.price)} &bull; ${esc(p.cat)}</p>
+                    ${sold ? `<span class="inline-flex items-center gap-1 mt-1 px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[11px] font-semibold"><i data-lucide="lock" class="w-3 h-3"></i> Terjual, milik ${esc(owner ? owner.name : '-')} (tidak dapat diubah)</span>`
+                            : '<span class="inline-flex mt-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Tersedia di katalog</span>'}
+                </div>
             </div>
-          </div>
-          ${sold ? '' : `<div class="flex gap-2 shrink-0">
-            <button type="button" data-edit-id="${p.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Edit</button>
-            <button type="button" data-del-id="${p.id}" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold">Hapus</button>
-          </div>`}
+                ${sold ? '' : `<div class="flex gap-2 shrink-0">
+                    <button type="button" data-edit-id="${p.id}" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Edit</button>
+                    <button type="button" data-del-id="${p.id}" class="px-3 py-1.5 rounded-lg border border-rose-200 text-rose-700 hover:bg-rose-50 text-xs font-semibold">Hapus</button>
+            </div>`}
         </div>`;
             }).join('') : '<div class="bg-white border border-dashed border-slate-300 rounded-2xl p-8 text-center text-sm text-slate-500">Anda belum mengunggah foto. Buka Studio Fotografer untuk mulai.</div>';
 
@@ -889,14 +891,14 @@
             if (!p) return;
             showModal(`
         <form id="edit-form" class="space-y-4">
-          <h3 class="text-base font-bold text-slate-900">Edit foto</h3>
-          <div><label class="block text-xs font-semibold text-slate-700 mb-1">Judul</label><input id="ed-title" type="text" value="${esc(p.title)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required /></div>
-          <div><label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi</label><textarea id="ed-desc" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">${esc(p.desc || '')}</textarea></div>
-          <div><label class="block text-xs font-semibold text-slate-700 mb-1">Harga lisensi (Rp)</label><input id="ed-price" type="number" min="10000" step="5000" value="${p.price}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required /></div>
-          <div class="flex gap-2 justify-end">
+            <h3 class="text-base font-bold text-slate-900">Edit foto</h3>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Judul</label><input id="ed-title" type="text" value="${esc(p.title)}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required /></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Deskripsi</label><textarea id="ed-desc" rows="3" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm">${esc(p.desc || '')}</textarea></div>
+            <div><label class="block text-xs font-semibold text-slate-700 mb-1">Harga lisensi (Rp)</label><input id="ed-price" type="number" min="10000" step="5000" value="${p.price}" class="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm" required /></div>
+        <div class="flex gap-2 justify-end">
             <button type="button" id="ed-cancel" class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 text-sm font-medium">Batal</button>
             <button type="submit" class="px-4 py-2 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Simpan perubahan</button>
-          </div>
+        </div>
         </form>`);
             $('ed-cancel').onclick = closeModal;
             $('edit-form').onsubmit = (e) => {
@@ -918,12 +920,12 @@
             if (!p) return;
             showModal(`
         <div class="space-y-4">
-          <h3 class="text-base font-bold text-slate-900">Hapus foto?</h3>
-          <p class="text-sm text-slate-600">&quot;${esc(p.title)}&quot; akan dihapus dari katalog beserta berkas terenkripsinya. Tindakan ini tidak dapat dibatalkan.</p>
-          <div class="flex gap-2 justify-end">
+            <h3 class="text-base font-bold text-slate-900">Hapus foto?</h3>
+            <p class="text-sm text-slate-600">&quot;${esc(p.title)}&quot; akan dihapus dari katalog beserta berkas terenkripsinya. Tindakan ini tidak dapat dibatalkan.</p>
+        <div class="flex gap-2 justify-end">
             <button type="button" id="del-cancel" class="px-4 py-2 rounded-lg text-slate-600 hover:bg-slate-100 text-sm font-medium">Batal</button>
             <button type="button" id="del-ok" class="px-4 py-2 rounded-lg bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Hapus foto</button>
-          </div>
+        </div>
         </div>`);
             $('del-cancel').onclick = closeModal;
             $('del-ok').onclick = () => {
@@ -1019,20 +1021,20 @@
             const out = $('leak-output');
             if (val === 'INVALID') {
                 out.innerHTML = `
-          <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-1">
+        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-1">
             <p class="font-bold">Verifikasi Gagal / Payload Tidak Valid</p>
             <p class="text-xs">Signature HMAC watermark tidak cocok atau berkas telah mengalami manipulasi destruktif berat.</p>
-          </div>`;
+        </div>`;
             } else {
                 out.innerHTML = `
-          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
+        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
             <p class="font-bold">Sumber Kebocoran Teridentifikasi!</p>
             <div class="text-xs space-y-1 font-mono">
-              <p>ID Transaksi Pembeli : <strong>${val}</strong> (HMAC Valid)</p>
-              <p>Kecocokan pHash       : <strong>96,4%</strong> (Pelari Finis Semarang 10K)</p>
-              <p>Tanda Tangan Ed25519  : <strong>VALID</strong> (Milik Raffiano Ardian)</p>
+            <p>ID Transaksi Pembeli : <strong>${val}</strong> (HMAC Valid)</p>
+            <p>Kecocokan pHash       : <strong>96,4%</strong> (Pelari Finis Semarang 10K)</p>
+            <p>Tanda Tangan Ed25519  : <strong>VALID</strong> (Milik Raffiano Ardian)</p>
             </div>
-          </div>`;
+        </div>`;
             }
             showToast('Ekstraksi & verifikasi selesai');
         });
