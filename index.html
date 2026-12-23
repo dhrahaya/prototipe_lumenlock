@@ -738,7 +738,7 @@
             }
             const label = role() === 'buyer' ? 'Lihat &amp; Beli' : 'Lihat Detail';
             grid.innerHTML = filtered.map(p => `
-        <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
+        <div data-view-id="${p.id}" class="view-card cursor-pointer bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm flex flex-col">
             <div class="relative h-44 ${p.img ? '' : 'bg-gradient-to-br ' + p.grad} flex items-center justify-center p-4" ${imgStyle(p)}>
                 <div class="watermark-overlay absolute inset-0"></div>
                 <span class="relative z-10 bg-slate-900/55 text-white text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full">LumenLock Preview</span>
@@ -1053,7 +1053,7 @@
             if (am) { authMode = am.dataset.authMode; return renderLoginTabs(); }
             const lr = e.target.closest('[data-login-role]');
             if (lr) { loginRole = lr.dataset.loginRole; return renderLoginTabs(); }
-            const view = e.target.closest('.view-detail-btn');
+            const view = e.target.closest('.view-card');
             if (view) {
                 selectedPhoto = photos.find(x => x.id === Number(view.dataset.viewId)) || selectedPhoto;
                 renderDetail();
