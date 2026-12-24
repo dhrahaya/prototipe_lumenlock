@@ -1,10 +1,10 @@
 # LumenLock — Platform Jual Foto Aman
 
-Prototipe antarmuka web **LumenLock**, platform jual foto (misalnya foto jalanan dan event lari) yang dilindungi dengan enkripsi, tanda tangan digital, dan watermark tak kasat mata.
+Aplikasi web **LumenLock**, platform jual foto (misalnya foto jalanan dan event lari) yang dilindungi dengan enkripsi, tanda tangan digital, dan watermark tak kasat mata.
 
-**Demo:** https://dhrahaya.github.io/prototipe_lumenlock/
+**Demo prototipe lama (tampilan saja, tanpa server):** https://dhrahaya.github.io/prototipe_lumenlock/
 
-> Proyek UAS mata kuliah **Kriptografi** (3 SKS, Semester 5), Teknik Informatika S1, Universitas Dian Nuswantoro. Repositori ini berisi prototipe untuk **Tugas 4 – Riset dan Analisis Kebutuhan** (Jalur 2: Implementasi Kriptografi pada Aplikasi).
+> Proyek UAS mata kuliah **Kriptografi** (3 SKS, Semester 5), Teknik Informatika S1, Universitas Dian Nuswantoro. Repositori ini berisi implementasi awal untuk **Tugas 5 – Laporan Kemajuan Implementasi Awal** (Jalur 2: Implementasi Kriptografi pada Aplikasi).
 
 ## Tim LumenLock
 
@@ -25,17 +25,18 @@ LumenLock berfokus pada tiga pilar keamanan:
 
 Foto dijual dengan model kepemilikan penuh: setelah transaksi berhasil, foto beserta lisensinya menjadi hak milik pembeli, berstatus "terjual", dan tidak lagi tampil di katalog. Pembayaran dilakukan melalui QRIS.
 
-## Fitur Prototipe
+## Fitur Aplikasi
 
-- **Daftar & Masuk** dengan pilihan peran Pembeli atau Penjual. Formulir pendaftaran berbeda untuk tiap peran.
-- **Galeri & katalog** pratinjau beresolusi rendah dengan watermark kasat mata, filter kategori, dan pencarian.
-- **Detail foto** berisi metadata, hash SHA-256, pHash, dan status tanda tangan Ed25519.
-- **Pembayaran QRIS (simulasi)** dengan kode QR dinamis, hitung mundur, dan verifikasi callback HMAC (termasuk simulasi callback palsu yang ditolak).
-- **Foto Saya & unduhan HMAC** untuk pembeli, dengan token unduhan berbatas waktu.
-- **Studio Fotografer** untuk mengunggah foto (simulasi pipeline SHA-256, Ed25519, dan AES-256-GCM).
+- **Daftar & Masuk** dengan pilihan peran Pembeli atau Penjual. Akun disimpan di database dan kata sandi di-hash.
+- **Hak akses per peran** diperiksa di server.
+- **Galeri & katalog** dengan watermark kasat mata (lapisan tampilan), filter kategori, dan pencarian.
+- **Detail foto** berisi metadata. Nilai SHA-256 dan pHash belum dihitung.
+- **Pembayaran QRIS (simulasi)** dengan kode QR, hitung mundur, dan simulasi callback palsu yang ditolak.
+- **Foto Saya & unduhan** untuk pembeli. Token HMAC berbatas waktu masih simulasi.
+- **Studio Fotografer** untuk mengunggah foto. File disimpan di server, datanya di database.
 - **Kelola Foto & Penjualan** untuk mengedit atau menghapus foto yang belum terjual dan melihat riwayat penjualan.
-- **Lacak Kebocoran** untuk mengekstrak ID transaksi dari foto bocor, memeriksa HMAC, mencocokkan pHash, dan memverifikasi Ed25519 (simulasi).
-- **Uji Ketahanan** berupa grafik target keterbacaan watermark terhadap kompresi JPEG, resize, crop, dan AI inpainting.
+- **Lacak Kebocoran** (simulasi).
+- **Uji Ketahanan** berupa grafik target, bukan hasil pengukuran.
 
 ## Peran dan Hak Akses
 
@@ -52,6 +53,8 @@ Foto dijual dengan model kepemilikan penuh: setelah transaksi berhasil, foto bes
 | Pembeli | `pembeli02` | `pembeli123` |
 | Penjual | `raffiano` | `penjual123` |
 | Penjual | `alya` | `penjual123` |
+| Penjual | `rizky` | `penjual123` |
+| Penjual | `tasya` | `penjual123` |
 
 Akun demo terisi otomatis pada halaman Masuk. Akun baru dapat dibuat lewat menu **Daftar**.
 
@@ -69,24 +72,67 @@ Akun demo terisi otomatis pada halaman Masuk. Akun baru dapat dibuat lewat menu 
 
 Backend Python (FastAPI/Flask) atau Laravel dengan worker Python, pustaka `cryptography` / PyNaCl, OpenCV, PyWavelets, scipy, dan imagehash, basis data MySQL/PostgreSQL, serta frontend HTML5, Tailwind CSS, dan JavaScript.
 
-## Menjalankan Prototipe
+## Menjalankan Aplikasi
 
-Prototipe ini murni frontend satu berkas HTML, tanpa instalasi.
+Aplikasi ini memakai Laravel 12 dan MySQL. Langkah berikut untuk Windows, dari nol.
 
-1. Buka tautan demo di atas, atau unduh repositori ini lalu buka `index.html` di browser.
-2. Masuk memakai akun demo, atau daftar akun baru.
+### 1. Pasang aplikasi (sekali saja)
+
+1. **XAMPP** dengan PHP 8.2 atau lebih baru: https://www.apachefriends.org
+2. **Composer**: https://getcomposer.org/download/ (pilih `C:\xampp\php\php.exe` saat diminta)
+3. **Git**: https://git-scm.com/downloads
+
+Buka `C:\xampp\php\php.ini`, cari `;extension=zip`, hapus tanda `;`, lalu simpan.
+
+### 2. Siapkan database
+
+Di XAMPP Control Panel, klik **Start** pada **Apache** dan **MySQL**. Buka http://localhost/phpmyadmin dan buat database bernama `lumenlock`.
+
+### 3. Unduh dan pasang proyek
+
+Buka Command Prompt:
+
+```bash
+git clone -b add-server+database https://github.com/dhrahaya/prototipe_lumenlock.git
+cd prototipe_lumenlock
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan migrate:fresh --seed
+```
+
+`migrate:fresh` menghapus semua data di database, jadi jalankan hanya saat pertama kali atau saat ingin mengulang dari awal.
+
+### 4. Jalankan
+
+```bash
+php artisan serve
+```
+
+Buka http://127.0.0.1:8000. Untuk menjalankan lagi di lain waktu, cukup Start **MySQL**, masuk ke folder proyek, lalu `php artisan serve`.
+
+Untuk dibuka dari komputer lain di Wi-Fi yang sama, jalankan `php artisan serve --host=0.0.0.0`, lalu buka `http://IP-KOMPUTER-SERVER:8000` (cek IP dengan `ipconfig`).
 
 Koneksi internet diperlukan untuk memuat Tailwind CSS, Chart.js, dan Lucide dari CDN.
 
 ## Catatan
 
-- Ini adalah **prototipe antarmuka**. Backend belum dibangun.
-- Semua data (akun, foto, transaksi) disimpan di memori browser dan kembali ke data awal saat halaman dimuat ulang.
-- Enkripsi, tanda tangan, watermark, dan QRIS pada prototipe hanya **simulasi** untuk menunjukkan alur. Implementasi kriptografi sebenarnya dijadwalkan pada tahap berikutnya.
+- Backend dan database sudah berjalan. Data tersimpan permanen di MySQL.
+- File foto disimpan di `public/photos` pada komputer server, belum dienkripsi.
+- Enkripsi, tanda tangan, watermark tak kasat mata, dan QRIS masih **simulasi** atau belum aktif. `Crypto.php` dan `OrderController.php` belum dipakai.
+- Jangan dipasang di internet publik sebelum pengamanannya selesai.
 
 ## Struktur Berkas
 
 ```
-├── index.html      # prototipe antarmuka LumenLock
+├── app/
+│   ├── Http/            # controller dan middleware peran
+│   ├── Models/          # User, Photo, Order
+│   └── Services/        # Crypto.php (belum dipakai)
+├── database/            # migrasi, seeder, foto contoh
+├── public/              # CSS, JavaScript, dan file foto
+├── resources/views/     # tampilan Blade
+├── routes/web.php       # daftar rute
+├── .env.example         # contoh konfigurasi
 └── README.md
 ```
