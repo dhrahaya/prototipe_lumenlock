@@ -1,5 +1,5 @@
 <?php
-use App\Http\Controllers\{AuthController as Auth, PhotoController as Photo, PageController as Page};
+use App\Http\Controllers\{AuthController as Auth, PhotoController as Photo, PageController as Page, OrderController as Order};
 use Illuminate\Support\Facades\Route;
 
 Route::middleware('guest')->group(function () {
@@ -13,13 +13,16 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [Auth::class, 'logout']);
     Route::middleware('role:pembeli')->group(function () {
         Route::get('/pembeli', [Page::class, 'pembeli']);
-        Route::post('/beli/{photo}', [Photo::class, 'buy']);
-        Route::get('/unduh/{photo}', [Photo::class, 'download']);
+        Route::post('/beli/{photo}', [Order::class, 'create']);
+        Route::post('/simulator/{order}', [Order::class, 'simulate']);
+        Route::get('/unduh/{photo}', [Order::class, 'download'])->middleware('signed')->name('unduh');
     });
     Route::middleware('role:penjual')->group(function () {
         Route::get('/penjual', [Page::class, 'penjual']);
         Route::post('/foto', [Photo::class, 'store']);
         Route::put('/foto/{photo}', [Photo::class, 'update']);
         Route::delete('/foto/{photo}', [Photo::class, 'destroy']);
+        Route::post('/lacak', [Photo::class, 'trace']);
     });
 });
+Route::post('/qris/callback', [Order::class, 'callback']);

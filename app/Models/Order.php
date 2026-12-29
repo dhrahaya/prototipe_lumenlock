@@ -5,6 +5,7 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     protected $guarded = [];
+    protected $casts = ['expires_at' => 'datetime'];
     public function photo() { return $this->belongsTo(Photo::class); }
-    public function buyer() { return $this->belongsTo(User::class, 'buyer_id'); }
+    public function tx(): string { return sprintf('TX-2026-%04d', $this->id); }
 }

@@ -1,11 +1,17 @@
-# LumenLock — Platform Jual Foto Aman
+# LumenLock (Tugas 6)
 
-Aplikasi web **LumenLock**, platform jual foto (misalnya foto jalanan dan event lari) yang dilindungi dengan enkripsi, tanda tangan digital, dan watermark tak kasat mata.
+1. `composer install` (bila belum ada folder vendor). Aktifkan `gd` dan `sodium` di php.ini; set upload_max_filesize=32M, post_max_size=40M, memory_limit=512M.
+2. `.env`: DB_CONNECTION=mysql, DB_DATABASE=lumenlock, DB_USERNAME=root, APP_KEY, dan LUMEN_KEY (`php -r "echo base64_encode(random_bytes(32));"`).
+3. `php artisan optimize:clear && php artisan migrate:fresh --seed && php artisan serve`
 
-**Demo prototipe lama (tampilan saja, tanpa server):** https://dhrahaya.github.io/prototipe_lumenlock/
+Akun: pembeli01, pembeli02 (pembeli123); raffiano, alya, rizky, tasya (penjual123).
 
-> Proyek UAS mata kuliah **Kriptografi** (3 SKS, Semester 5), Teknik Informatika S1, Universitas Dian Nuswantoro. Repositori ini berisi implementasi awal untuk **Tugas 5 – Laporan Kemajuan Implementasi Awal** (Jalur 2: Implementasi Kriptografi pada Aplikasi).
+## Kriptografi
+SHA-256, AES-256-GCM (DEK per foto, dibungkus KEK), Ed25519, HMAC-SHA256 (callback QRIS dan tautan unduh), watermark DCT, pHash.
+Uji: `php tests/crypto_check.php`
 
+## Batasan
+QRIS disimulasikan. Watermark DCT (tanpa DWT) tidak tahan crop. Grafik uji ketahanan adalah target. Kehilangan LUMEN_KEY membuat foto tidak bisa dibuka.
 ## Tim LumenLock
 
 | No | Nama | NIM | Peran Utama |

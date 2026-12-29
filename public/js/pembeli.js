@@ -82,27 +82,18 @@
 
         $('qris-cancel').onclick = closeModal;
 
-        $('qris-forge').onclick = () => {
-            log('Callback diterima dari penyedia QRIS', true);
-            log('Tanda tangan HMAC callback tidak cocok: callback ditolak, status tetap pending', false);
-            showToast('Callback palsu ditolak');
-        };
-
-        $('qris-pay').onclick = async () => {
-            if (sess.status !== 'pending') return;
-            if (role() !== 'buyer') { showToast('Akses ditolak: hanya pembeli yang boleh membeli'); return; }
-            if (photo.status !== 'tersedia') { log('Foto sudah terjual kepada pembeli lain', false); return; }
-            const received = fakeHmac(sess.ref + '|' + photo.price);
-            log('Callback diterima dari penyedia QRIS', true);
-            if (received !== sess.sig) { log('HMAC callback tidak valid', false); return; }
-            log('Tanda tangan HMAC callback valid', true);
-            log('Nominal ' + formatRp(photo.price) + ' dan qris_ref cocok', true);
-            try { await api(`/beli/${photo.id}`, 'POST'); } catch (e) { log(esc(e.message), false); return; }
-                sess.status = 'paid';
+        let order;
+            const send = async (forge) => {
+                try {
+                    order ??= await api(`/beli/${photo.id}`, 'POST');
+                    await api(`/simulator/${order.id}`, 'POST', { forge });
+                } catch (e) { log(esc(e.message), false); return showToast(e.message); }
                 clearInterval(qrisTimer);
                 setStatus('Lunas', 'bg-emerald-100 text-emerald-800');
-                await sync(); closeModal(); showToast('Pembayaran lunas. Foto kini milik Anda'); navigateTo('downloads');
+                await sync(); closeModal(); showToast('HMAC valid: pembayaran lunas'); navigateTo('downloads');
             };
+            $('qris-forge').onclick = () => send(true);
+            $('qris-pay').onclick = () => send(false);
         }
 
         // ===== Foto Saya (pembeli) =====
@@ -143,7 +134,7 @@
                     <h3 class="font-bold text-slate-900 text-sm">${esc(p.title)}</h3>
                     <span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 text-[11px] font-semibold">Hak milik Anda</span>
                 </div>
-                <p class="text-xs text-slate-500">Watermark DWT/DCT disisipkan &bull; Token HMAC: <code class="bg-slate-100 px-1 rounded">${esc(item.hmacToken)}</code></p>
+                <p class="text-xs text-slate-500">Watermark DCT disisipkan &bull; Token HMAC: <code class="bg-slate-100 px-1 rounded">${esc(item.hmacToken)}</code></p>
                 <p data-exp-tx="${esc(item.txId)}" class="text-xs ${sec > 0 ? 'text-amber-700' : 'text-rose-700'} font-medium">${sec > 0 ? `Masa berlaku tautan: ${sec} detik tersisa` : 'Tautan kedaluwarsa — perpanjang token HMAC untuk mengunduh'}</p>
             </div>
             <div class="flex gap-2 shrink-0">

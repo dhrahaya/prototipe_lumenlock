@@ -11,7 +11,7 @@
                     </div>
                     <div class="flex justify-between gap-4 py-3">
                         <dt class="text-slate-500">Watermark</dt>
-                        <dd class="font-semibold text-slate-800 text-right">DWT/DCT + HMAC</dd>
+                        <dd class="font-semibold text-slate-800 text-right">DCT + HMAC</dd>
                     </div>
                     <div class="flex justify-between gap-4 py-3">
                         <dt class="text-slate-500">Pencocokan</dt>

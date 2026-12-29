@@ -7,6 +7,7 @@ return Application::configure(basePath: dirname(__DIR__))
     ->withMiddleware(function (Middleware $m) {
         $m->alias(['role' => \App\Http\Middleware\Role::class]);
         $m->redirectGuestsTo('/');
+        $m->validateCsrfTokens(except: ['qris/callback']);
         $m->redirectUsersTo('/home');
     })
     ->withExceptions(function (Exceptions $e) {})->create();

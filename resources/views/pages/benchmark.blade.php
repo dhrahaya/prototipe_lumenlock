@@ -1,7 +1,7 @@
 <section id="page-benchmark" class="page-sec hidden space-y-6">
                 <div>
                     <h2 class="text-xl font-bold text-slate-900">Rencana Pengujian Ketahanan Watermark</h2>
-                    <p class="text-sm text-slate-500">Target metrik keterbacaan watermark tak kasat mata (DWT/DCT) terhadap berbagai jenis serangan umum.</p>
+                    <p class="text-sm text-slate-500">Target metrik keterbacaan watermark tak kasat mata (DCT) terhadap berbagai jenis serangan umum.</p>
                 </div>
 
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
