@@ -80,47 +80,15 @@
     } catch (err) { showToast(err.message); }
     btn.disabled = false;
 });
-function renderLeakOptions() {
-            const sel = $('leak-sample');
-            if (!sel) return;
-            const opts = purchased.map(tx => {
-                const p = photos.find(x => x.id === tx.photoId);
-                const title = p ? p.title : 'Foto tidak ditemukan';
-                return `<option value="${esc(tx.txId)}">${esc(tx.txId)}: ${esc(title)} (Simulasi Kompresi/Crop)</option>`;
-            });
-            opts.push('<option value="INVALID">Sampel Palsu / Watermark Dimanipulasi</option>');
-            sel.innerHTML = opts.join('');
-        }
-
-        $('btn-run-extract')?.addEventListener('click', () => {
-            if (role() !== 'seller') return showToast('Akses ditolak: hanya penjual yang boleh melakukan audit');
-            const val = $('leak-sample').value;
-            const out = $('leak-output');
-            const tx = purchased.find(x => x.txId === val);
-            const photo = tx ? photos.find(x => x.id === tx.photoId) : null;
-            if (!tx || !photo) {
-                out.innerHTML = `
-        <div class="p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 space-y-1">
-            <p class="font-bold">Verifikasi Gagal / Payload Tidak Valid</p>
-            <p class="text-xs">Signature HMAC watermark tidak cocok atau berkas telah mengalami manipulasi destruktif berat.</p>
-        </div>`;
-            } else {
-                const buyer = users.find(u => u.id === tx.buyerId);
-                out.innerHTML = `
-        <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 space-y-2">
-            <p class="font-bold">Sumber Kebocoran Teridentifikasi!</p>
-            <div class="text-xs space-y-1 font-mono">
-                <p>ID Transaksi Pembeli : <strong>${esc(tx.txId)}</strong> (HMAC Valid)</p>
-                <p>Pembeli Terkait      : <strong>${esc(buyer ? buyer.name : tx.buyerId)}</strong></p>
-                <p>Kecocokan pHash      : <strong>96,4%</strong> (${esc(photo.title)})</p>
-                <p>Tanda Tangan Ed25519 : <strong>VALID</strong> (Milik ${esc(photo.author)})</p>
-            </div>
-        </div>`;
-            }
-            showToast('Ekstraksi & verifikasi selesai');
-        });
-
-        window.addEventListener('DOMContentLoaded', () => {
+$('btn-run-extract')?.addEventListener('click', async () => {
+    const file = $('leak-file').files[0];
+    if (!file) return showToast('Pilih gambar dulu');
+    const f = new FormData(); f.append('sample', file);
+    $('leak-output').textContent = 'Memeriksa...';
+    try { $('leak-output').textContent = (await api('/lacak', 'POST', f)).message; }
+    catch (e) { $('leak-output').textContent = e.message; }
+});
+window.addEventListener('DOMContentLoaded', () => {
     currentUser = B.me;
     $('login-screen')?.classList.add('hidden');
     applyRole();

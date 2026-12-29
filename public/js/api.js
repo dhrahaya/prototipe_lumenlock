@@ -28,3 +28,4 @@ window.renderManage ??= () => {};
 window.addEventListener('DOMContentLoaded', () => {
     $('btn-logout')?.addEventListener('click', async () => { await api('/logout', 'POST'); location.href = '/'; });
 });
+window.renderLeakOptions = () => {};

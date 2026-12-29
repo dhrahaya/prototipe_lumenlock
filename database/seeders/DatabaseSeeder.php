@@ -1,6 +1,6 @@
 <?php
 namespace Database\Seeders;
-use App\Models\{User, Photo};
+use App\Models\{User, Photo, Order};
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -26,13 +26,17 @@ class DatabaseSeeder extends Seeder
             ['Pelari Finis Semarang 10K', 'Lari', 'raffiano', 45000, 'Pelari melewati garis finis di Simpang Lima.', 'from-sky-700 to-indigo-900', null, 'pembeli01', 'TX-2026-0891'],
             ['Bunga Kertas Merah Muda', 'Alam', 'alya', 50000, 'Bunga kertas (bougainvillea) merah muda dengan latar hijau yang lembut.', 'from-pink-700 to-emerald-900', '/photos/bunga.jpg', null, null],
         ] as [$title, $category, $seller, $price, $desc, $grad, $img, $owner, $tx]) {
-            $img ??= $this->sample($title);
-            Photo::create(compact('title', 'category', 'price', 'desc', 'grad', 'img', 'tx')
-                + ['seller_id' => $ids[$seller], 'owner_id' => $owner ? $ids[$owner] : null]);
+            $source = $category === 'Alam' ? __DIR__.'/bunga.jpg' : __DIR__.'/photos/'.$this->sample($title);
+            $photo = Photo::publish(User::find($ids[$seller]), compact('title', 'category', 'price', 'desc', 'grad'), file_get_contents($source));
+            if ($owner) {
+                $order = Order::create(['ref' => 'QRSEED'.$photo->id, 'photo_id' => $photo->id, 'buyer_id' => $ids[$owner],
+                    'amount' => $price, 'status' => 'paid', 'expires_at' => now()]);
+                $photo->update(['owner_id' => $ids[$owner], 'tx' => $order->tx()]);
+            }
         }
     }
 
-    // Salin foto contoh dari database/seeders/photos ke public/photos
+    // Nama berkas foto contoh
     private function sample(string $title): string
     {
         $file = [
@@ -42,8 +46,6 @@ class DatabaseSeeder extends Seeder
             'Senja di Kota Lama Semarang' => 'senja.jpg',
             'Pelari Finis Semarang 10K' => 'finis.jpg',
         ][$title];
-        @mkdir(public_path('photos'), 0755, true);
-        copy(__DIR__."/photos/$file", public_path("photos/$file"));
-        return "/photos/$file";
+        return $file;
     }
 }

@@ -2,6 +2,7 @@
 namespace App\Http\Controllers;
 use App\Models\{Photo, User};
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\URL;
 
 class PageController
 {
@@ -20,13 +21,15 @@ class PageController
             'users' => User::whereIn('id', $photos->pluck('owner_id')->filter())->get(['id', 'name']),
             'photos' => $photos->map(fn ($p) => [
                 'id' => $p->id, 'title' => $p->title, 'cat' => $p->category, 'desc' => $p->desc, 'price' => $p->price,
-                'author' => $p->seller->name, 'sellerId' => $p->seller_id, 'img' => $p->img, 'grad' => $p->grad,
-                'sha' => '-', 'phash' => '-', 'status' => $p->owner_id ? 'terjual' : 'tersedia',
+                'author' => $p->seller->name, 'sellerId' => $p->seller_id, 'img' => "/previews/$p->file.jpg", 'grad' => $p->grad,
+                'sha' => $p->verified() ? substr($p->sha256, 0, 8).'...'.substr($p->sha256, -4) : 'TANDA TANGAN TIDAK VALID',
+                'phash' => str_pad(base_convert(substr($p->phash, 0, 32), 2, 16), 8, '0', STR_PAD_LEFT).str_pad(base_convert(substr($p->phash, 32), 2, 16), 8, '0', STR_PAD_LEFT), 'status' => $p->owner_id ? 'terjual' : 'tersedia',
                 'ownerId' => $p->owner_id, 'txId' => $p->tx,
             ]),
             'purchased' => $mine->map(fn ($p) => [
-                'txId' => $p->tx, 'photoId' => $p->id, 'buyerId' => $p->owner_id, 'url' => "/unduh/$p->id",
-                'hmacToken' => 'demo', 'expiresAt' => (time() + 180) * 1000,
+                'txId' => $p->tx, 'photoId' => $p->id, 'buyerId' => $p->owner_id,
+                'url' => $url = URL::temporarySignedRoute('unduh', now()->addSeconds(180), ['photo' => $p->id]),
+                'hmacToken' => substr(explode('signature=', $url)[1], 0, 16).'...', 'expiresAt' => (time() + 180) * 1000,
             ])->values(),
         ];
     }
