@@ -1,6 +1,6 @@
 # LumenLock
 
-Platform jual foto dengan perlindungan kriptografi. Proyek UAS Kriptografi (Tugas 6), dibuat untuk demo lokal dan belum untuk produksi.
+Platform jual foto dengan perlindungan kriptografi. Proyek UAS Kriptografi (Tugas 6), dibuat untuk demo lokal
 
 ## Tim LumenLock
 
